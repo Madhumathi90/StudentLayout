@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Students</title>
+</head>
+<style>
+    
+    /* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: #f4f6f9;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  display: flex;
+  position: sticky;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 60px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+  color: #1f2d3d;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+}
+
+.nav-links li {
+  margin: 0 15px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: black;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #0d6efd;
+}
+
+.login-btn {
+  padding: 12px 35px;
+  font-size: 18px;
+  font-weight: 600;
+  color: white;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #2b6cb0, #0f2f57);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .login-btn {
+    padding: 10px 28px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-btn {
+    width: 80%;
+    font-size: 15px;
+  }
+}
+/* Student Details*/
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+h1 {
+  margin: 0;
+}
+
+#addStudentBtn {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+#addStudentBtn:hover {
+  background: #0056b3;
+}
+
+.table-container {
+  overflow-x: auto;
+  margin-top: 20px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead {
+  background: #007bff;
+  color: white;
+}
+
+th, td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+.active {
+  color: green;
+  font-weight: bold;
+}
+
+.inactive {
+  color: red;
+  font-weight: bold;
+}
+
+button.view, button.edit, button.delete {
+  margin-right: 5px;
+  padding: 5px 10px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button.view { background: #17a2b8; color: white; }
+button.edit { background: #ffc107; color: black; }
+button.delete { background: #dc3545; color: white; }
+
+button.view:hover { background: #138496; }
+button.edit:hover { background: #e0a800; }
+button.delete:hover { background: #c82333; }
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  table, thead, tbody, th, td, tr {
+    display: block;
+  }
+
+  tr {
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 10px;
+  }
+
+  td {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px;
+  }
+
+  td::before {
+    content: attr(data-label);
+    font-weight: bold;
+    margin-right: 10px;
+  }
+
+  thead {
+    display: none;
+  }
+}
+
+/* ===== FOOTER ===== */
+.footer{
+  background:#557a9b;   /* Blue shade similar to image */
+  color:#ffffff;
+  padding:40px 20px;
+  text-align:center;
+  margin-top:auto;
+}
+
+/* Top Links */
+.footer-links{
+  display:flex;
+  justify-content:center;
+  gap:80px;
+  flex-wrap:wrap;
+  margin-bottom:25px;
+}
+
+.footer-links a{
+  text-decoration:none;
+  color:#ffffff;
+  font-size:18px;
+  transition:0.3s;
+}
+
+.footer-links a:hover{
+  opacity:0.7;
+}
+
+/* Social Icons */
+.social-icons{
+  margin-bottom:20px;
+}
+
+.social-icons a{
+  color:white;
+  font-size:22px;
+  margin:0 15px;
+  transition:0.3s;
+}
+
+.social-icons a:hover{
+  color:#000;
+}
+
+/* Copyright */
+.footer p{
+  font-size:16px;
+  opacity:0.9;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  .footer-links{
+    gap:30px;
+  }
+
+  .footer-links a{
+    font-size:16px;
+  }
+
+  .social-icons a{
+    font-size:20px;
+    margin:0 10px;
+  }
+}
+
+@media(max-width:480px){
+  .footer-links{
+    flex-direction:column;
+    gap:15px;
+  }
+}
+</style>
+<body>
+           
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="logo">EduLink</div>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="studadmin.html">Dashboard</a></li>
+    <li><a href="studadteach.html">Teachers</a></li>
+    <li><a href="studadstu.html">Students</a></li>
+    <li><a href="studattend.html">Attendance</a></li>
+    <li><a href="studexres.html">Exams & Result</a></li>
+    <li><a href="studfees.html">Fees</a></li>
+    <li><a href="studset.html">Settings</a></li>
+  </ul>
+  
+    <button type='Login'class='login-btn' onclick="openPage('studlogin.html')">Login</button>
+</nav><br><br><br><br>
+
+<!-- Student Details-->
+  <div class="container">
+    <header>
+      <h1>Students</h1>
+      <button id="addStudentBtn">Add New Student</button>
+    </header>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Student Name</th>
+            <th>Roll No</th>
+            <th>Class</th>
+            <th>Section</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="studentTable">
+          <tr>
+            <td>Sophia Clark</td>
+            <td>101</td>
+            <td>10th</td>
+            <td>A</td>
+            <td class="active">Active</td>
+            <td>
+              <button class="view" onclick="openPage('studadstuddetails.html')">View</button>
+              <button class="edit">Edit</button>
+              <button class="delete">Delete</button>
+            </td>
+          </tr>
+          <tr>
+            <td>Ethan Walker</td>
+            <td>102</td>
+            <td>10th</td>
+            <td>B</td>
+            <td class="active">Active</td>
+            <td>
+              <button class="view">View</button>
+              <button class="edit">Edit</button>
+              <button class="delete">Delete</button>
+            </td>
+          </tr>
+          <tr>
+            <td>Olivia Reed</td>
+            <td>103</td>
+            <td>10th</td>
+            <td>A</td>
+            <td class="inactive">Inactive</td>
+            <td>
+              <button class="view">View</button>
+              <button class="edit">Edit</button>
+              <button class="delete">Delete</button>
+            </td>
+          </tr>
+          <tr>
+            <td>Liam Hayes</td>
+            <td>104</td>
+            <td>10th</td>
+            <td>B</td>
+            <td class="active">Active</td>
+            <td>
+              <button class="view">View</button>
+              <button class="edit">Edit</button>
+              <button class="delete">Delete</button>
+            </td>
+          </tr>
+          <tr>
+            <td>Ava Morgan</td>
+            <td>105</td>
+            <td>10th</td>
+            <td>A</td>
+            <td class="active">Active</td>
+            <td>
+              <button class="view">View</button>
+              <button class="edit">Edit</button>
+              <button class="delete">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+<footer class="footer">
+  
+  <div class="footer-links">
+    <a href="#">About Us</a>
+    <a href="#">Contact</a>
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Service</a>
+  </div>
+
+  <div class="social-icons">
+    <a href="#"><i class="fab fa-twitter"></i></a>
+    <a href="#"><i class="fab fa-facebook"></i></a>
+    <a href="#"><i class="fab fa-instagram"></i></a>
+  </div>
+
+  <p>© 2024 EduLink. All rights reserved.</p>
+
+</footer>
+  </body>
+  <script>
+    // script.js
+document.addEventListener("DOMContentLoaded", () => {
+  const addBtn = document.getElementById("addStudentBtn");
+
+  addBtn.addEventListener("click", () => {
+    alert("Add New Student functionality goes here!");
+  });
+
+  document.querySelectorAll(".view").forEach(btn => {
+    btn.addEventListener("click", () => alert("Viewing student details..."));
+  });
+
+  document.querySelectorAll(".edit").forEach(btn => {
+    btn.addEventListener("click", () => alert("Editing student record..."));
+  });
+
+  document.querySelectorAll(".delete").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (confirm("Are you sure you want to delete this student?")) {
+        btn.closest("tr").remove();
+      }
+    });
+  });
+});
+
+  </script>
+
+<script>
+    function openPage(Page){
+        window.location.href=Page;
+    }
+</script>
+</html>

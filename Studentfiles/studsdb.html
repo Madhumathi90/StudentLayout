@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portal</title>
+</head>
+<style>
+    /* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: #f4f6f9;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  display: flex;
+  position: sticky;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 60px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+  color: #1f2d3d;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+}
+
+.nav-links li {
+  margin: 0 15px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: black;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #0d6efd;
+}
+
+.login-btn {
+  padding: 12px 35px;
+  font-size: 18px;
+  font-weight: 600;
+  color: white;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #2b6cb0, #0f2f57);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .login-btn {
+    padding: 10px 28px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-btn {
+    width: 80%;
+    font-size: 15px;
+  }
+} 
+/* dashboard */
+
+.dashboard {
+  max-width: 1000px;
+  margin: auto;
+}
+
+.card {
+  background: #fff;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+h2 {
+  margin-top: 0;
+  color: #007bff;
+}
+
+.metrics {
+  display: flex;
+  justify-content: space-between;
+  margin: 15px 0;
+}
+
+.metric {
+  flex: 1;
+  text-align: center;
+}
+
+.metric h3 {
+  margin-bottom: 5px;
+}
+
+.positive { color: green; }
+.negative { color: red; }
+.neutral { color: gray; }
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#viewAttendance, #viewResults {
+  background: #007bff;
+  color: white;
+}
+
+#downloadReport {
+  background: #28a745;
+  color: white;
+}
+
+#updateProfile {
+  background: #17a2b8;
+  color: white;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .metrics {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+/* ===== FOOTER ===== */
+.footer{
+  background:#557a9b;   /* Blue shade similar to image */
+  color:#ffffff;
+  padding:40px 20px;
+  text-align:center;
+  margin-top:auto;
+}
+
+/* Top Links */
+.footer-links{
+  display:flex;
+  justify-content:center;
+  gap:80px;
+  flex-wrap:wrap;
+  margin-bottom:25px;
+}
+
+.footer-links a{
+  text-decoration:none;
+  color:#ffffff;
+  font-size:18px;
+  transition:0.3s;
+}
+
+.footer-links a:hover{
+  opacity:0.7;
+}
+
+/* Social Icons */
+.social-icons{
+  margin-bottom:20px;
+}
+
+.social-icons a{
+  color:white;
+  font-size:22px;
+  margin:0 15px;
+  transition:0.3s;
+}
+
+.social-icons a:hover{
+  color:#000;
+}
+
+/* Copyright */
+.footer p{
+  font-size:16px;
+  opacity:0.9;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  .footer-links{
+    gap:30px;
+  }
+
+  .footer-links a{
+    font-size:16px;
+  }
+
+  .social-icons a{
+    font-size:20px;
+    margin:0 10px;
+  }
+}
+
+@media(max-width:480px){
+  .footer-links{
+    flex-direction:column;
+    gap:15px;
+  }
+}
+</style>
+<body>
+    <!-- NAVBAR -->
+<nav class="navbar">
+  <div class="logo" onclick="openPage('studadmin.html')">EduLink</div>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="studsdb.html">Dashboard</a></li>
+    <li><a href="studsat.html">Attendance</a></li>
+    <li><a href="studsres.html">Result</a></li>
+    <li><a href="studsfees.html">Fees</a></li>
+    <li><a href="studsprof.html">Profile</a></li>
+  </ul>
+  
+    <button type='Login'class='login-btn' onclick="openPage('studlogin.html')">Login</button>
+</nav><br><br><br><br><br>
+  <div class="dashboard">
+
+    <!-- Student Dashboard -->
+    <section class="card">
+      <h2>Student Dashboard</h2>
+      <p>Welcome back, Sarah! Here's a summary of your academic progress.</p>
+      <div class="metrics">
+        <div class="metric">
+          <h3>Attendance</h3>
+          <p>92% <span class="positive">+2%</span></p>
+        </div>
+        <div class="metric">
+          <h3>Overall Grade</h3>
+          <p>A <span class="negative">-1%</span></p>
+        </div>
+        <div class="metric">
+          <h3>Fees Due</h3>
+          <p>$0 <span class="neutral">0%</span></p>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="viewAttendance">View Attendance</button>
+        <button id="viewResults">View Results</button>
+      </div>
+    </section>
+
+    <!-- Academic Overview -->
+    <section class="card">
+      <h2>Academic Overview</h2>
+      <div class="overview">
+        <div class="overview-item">
+          <h3>Attendance Percentage</h3>
+          <p>Your attendance rate is currently at 92%. Keep up the good work!</p>
+        </div>
+        <div class="overview-item">
+          <h3>Exam Results and Grades</h3>
+          <p>Check your latest exam results and grades for all your courses.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fees & Report Card -->
+    <section class="card">
+      <h2>Fees</h2>
+      <p>Your fee payment status is up to date. No outstanding fees.</p>
+      <h2>Report Card</h2>
+      <p>Download your latest report card for a detailed overview of your academic performance.</p>
+      <div class="actions">
+        <button id="downloadReport">Download Report Card</button>
+      </div>
+    </section>
+
+    <!-- Profile Management -->
+    <section class="card">
+      <h2>Profile Management</h2>
+      <p>Update Personal Profile</p>
+      <small>Keep your personal information current by updating your profile.</small>
+      <div class="actions">
+        <button id="updateProfile">Update Profile</button>
+      </div>
+    </section>
+  </div>
+<!-- FOOTER -->
+<footer class="footer">
+  
+  <div class="footer-links">
+    <a href="#">About Us</a>
+    <a href="#">Contact</a>
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Service</a>
+  </div>
+
+  <div class="social-icons">
+    <a href="#"><i class="fab fa-twitter"></i></a>
+    <a href="#"><i class="fab fa-facebook"></i></a>
+    <a href="#"><i class="fab fa-instagram"></i></a>
+  </div>
+
+  <p>© 2024 EduLink. All rights reserved.</p>
+
+</footer>
+  <script>
+    // script.js
+document.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("viewAttendance").addEventListener("click", () => {
+    alert("Opening Attendance Report...");
+  });
+
+  document.getElementById("viewResults").addEventListener("click", () => {
+    alert("Opening Results Report...");
+  });
+
+  document.getElementById("downloadReport").addEventListener("click", () => {
+    alert("Downloading Report Card...");
+  });
+
+  document.getElementById("updateProfile").addEventListener("click", () => {
+    alert("Redirecting to Profile Update...");
+  });
+});
+
+  </script>
+
+  <script>
+    function openPage(Page){
+        window.location.href=Page;
+    }
+  </script>
+</body>
+</html>

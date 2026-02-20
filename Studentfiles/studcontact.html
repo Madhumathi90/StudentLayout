@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Edulink</title>
+</head>
+<style>
+    /* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: #f4f6f9;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  display: flex;
+  position: sticky;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 60px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+  color: #1f2d3d;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+}
+
+.nav-links li {
+  margin: 0 15px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: black;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #0d6efd;
+}
+
+.login-btn {
+  padding: 12px 35px;
+  font-size: 18px;
+  font-weight: 600;
+  color: white;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #2b6cb0, #0f2f57);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .login-btn {
+    padding: 10px 28px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-btn {
+    width: 80%;
+    font-size: 15px;
+  }
+}
+    /* styles.css */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 20px;
+  background: #f4f6f9;
+}
+
+.contact-container {
+  max-width: 800px;
+  margin: auto;
+  background: #fff;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+h1, h2 {
+  color: #007bff;
+}
+
+p {
+  margin: 10px 0;
+  color: #333;
+}
+
+.contact-info {
+  margin-bottom: 20px;
+}
+
+.contact-form {
+  margin-top: 20px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+#submitBtn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  background: linear-gradient(to right, #4facfe, #0066cc);
+  color: white;
+}
+
+#submitBtn:hover {
+  opacity: 0.9;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .contact-container {
+    padding: 15px;
+  }
+
+  input, textarea {
+    font-size: 13px;
+  }
+
+  #submitBtn {
+    font-size: 14px;
+  }
+}
+
+</style>
+<body>
+    
+    <!-- NAVBAR -->
+<nav class="navbar">
+  <div class="logo">EduLink</div>
+
+ <ul class="nav-links" id="navLinks">
+    <li><a href="studhome.html">Home</a></li>
+    <li><a href="studabout.html">About Us</a></li>
+    <li><a href="studfeature.html">Features</a></li>
+    <li><a href="studcontact.html">Contact</a></li>
+  </ul>
+
+    <button type='Login'class='login-btn' onclick="handleLogin()">Login</button>
+</nav><br><br><br>
+    <!--Contact-->
+  <div class="contact-container">
+    <h1>Contact Us</h1>
+    <p>We’re here to help! Reach out to us for any questions, support, or demo requests. Our team is dedicated to providing you with the best assistance possible.</p>
+
+    <!-- Contact Information -->
+    <section class="contact-info">
+      <h2>Contact Information</h2>
+      <p><strong>Email:</strong> support@edulink.com</p>
+      <p><strong>Phone:</strong> +1 (555) 123-4567</p>
+      <p><strong>Office Hours:</strong> Mon - Fri: 9 AM - 5 PM (EST)</p>
+    </section>
+
+    <!-- Contact Form -->
+    <section class="contact-form">
+      <h2>Send Us a Message</h2>
+      <form id="enquiryForm">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" placeholder="Your Name" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="Your Email" required>
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" placeholder="Your Phone Number">
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" rows="5" required></textarea>
+        </div>
+        <button type="submit" id="submitBtn">Submit Enquiry</button>
+      </form>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

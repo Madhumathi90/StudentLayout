@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Exams & Results</title>
+</head>
+<style>
+    /* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: #f4f6f9;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  display: flex;
+  position: sticky;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 60px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+  color: #1f2d3d;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+}
+
+.nav-links li {
+  margin: 0 15px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: black;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #0d6efd;
+}
+
+.login-btn {
+  padding: 12px 35px;
+  font-size: 18px;
+  font-weight: 600;
+  color: white;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #2b6cb0, #0f2f57);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .login-btn {
+    padding: 10px 28px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-btn {
+    width: 80%;
+    font-size: 15px;
+  }
+}
+/* Exam & Results */
+
+
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+/* Header */
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+h1{
+    font-size:40px;
+}
+
+.create-btn{
+    padding:10px 22px;
+    border:none;
+    background:#e2e8f0;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:500;
+    box-shadow:0 4px 8px rgba(0,0,0,0.08);
+    transition:.3s;
+}
+
+.create-btn:hover{
+    background:#d1d9e6;
+}
+
+/* Tabs */
+.tabs{
+    display:flex;
+    gap:30px;
+    margin:30px 0;
+    flex-wrap:wrap;
+}
+
+.tab{
+    font-weight:600;
+    cursor:pointer;
+    padding-bottom:6px;
+    position:relative;
+    color:#4a5568;
+}
+
+.tab.active{
+    color:#1f2933;
+}
+
+.tab.active::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:0;
+    width:100%;
+    height:3px;
+    background:#2b6cb0;
+    border-radius:3px;
+}
+
+/* Section Title */
+.section-title{
+    font-size:22px;
+    margin-bottom:15px;
+}
+
+/* Table */
+.table-container{
+    background:#fff;
+    border-radius:12px;
+    overflow-x:auto;
+    border:1px solid #2b6cb0;
+    box-shadow:0 4px 10px rgba(0,0,0,0.08);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:700px;
+}
+
+thead{
+    background:#f1f5f9;
+}
+
+th,td{
+    padding:18px;
+    text-align:left;
+}
+
+th{
+    border-bottom:2px solid #e2e8f0;
+}
+
+td{
+    border-bottom:1px solid #edf2f7;
+}
+
+td:nth-child(2),
+td:nth-child(3){
+    color:#2b6cb0;
+    font-weight:500;
+}
+
+/* Summary */
+.summary{
+    margin-top:25px;
+    font-size:22px;
+    color:#2b6cb0;
+    font-weight:500;
+}
+
+/* Responsive */
+@media(max-width:768px){
+
+    h1{
+        font-size:28px;
+    }
+
+    .header{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    table{
+        min-width:100%;
+    }
+
+    th,td{
+        padding:14px;
+        font-size:14px;
+    }
+
+    .summary{
+        font-size:18px;
+    }
+}
+
+
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+/* Tabs */
+.tabs{
+    display:flex;
+    gap:40px;
+    margin-bottom:30px;
+    flex-wrap:wrap;
+}
+
+.tab{
+    font-weight:600;
+    cursor:pointer;
+    padding-bottom:6px;
+    position:relative;
+    color:#4a5568;
+}
+
+.tab.active{
+    color:#1f2933;
+}
+
+.tab.active::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:0;
+    width:100%;
+    height:3px;
+    background:#2b6cb0;
+    border-radius:2px;
+}
+
+/* Box */
+.content-box{
+    background:#fff;
+    border-radius:12px;
+    border:1px solid #2b6cb0;
+    box-shadow:0 4px 10px rgba(0,0,0,0.08);
+    padding:20px;
+    overflow-x:auto;
+}
+
+/* Table */
+table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:900px;
+}
+
+thead{
+    background:#f1f5f9;
+}
+
+th, td{
+    padding:18px;
+    text-align:left;
+}
+
+th{
+    border-bottom:2px solid #e2e8f0;
+}
+
+td{
+    border-bottom:1px solid #edf2f7;
+}
+
+td:nth-child(2),
+td:nth-child(4),
+td:nth-child(5),
+td:nth-child(7){
+    color:#2b6cb0;
+    font-weight:500;
+}
+
+.status{
+    padding:8px 18px;
+    border-radius:10px;
+    background:#e2e8f0;
+    display:inline-block;
+    box-shadow:0 4px 6px rgba(0,0,0,0.08);
+}
+
+.action{
+    cursor:pointer;
+    color:#2b6cb0;
+    font-weight:600;
+}
+
+/* Responsive */
+@media(max-width:768px){
+
+    .tabs{
+        gap:20px;
+    }
+
+    table{
+        min-width:100%;
+    }
+
+    th, td{
+        padding:14px;
+        font-size:14px;
+    }
+}
+/* ===== FOOTER ===== */
+.footer{
+  background:#557a9b;   /* Blue shade similar to image */
+  color:#ffffff;
+  padding:40px 20px;
+  text-align:center;
+  margin-top:auto;
+}
+
+/* Top Links */
+.footer-links{
+  display:flex;
+  justify-content:center;
+  gap:80px;
+  flex-wrap:wrap;
+  margin-bottom:25px;
+}
+
+.footer-links a{
+  text-decoration:none;
+  color:#ffffff;
+  font-size:18px;
+  transition:0.3s;
+}
+
+.footer-links a:hover{
+  opacity:0.7;
+}
+
+/* Social Icons */
+.social-icons{
+  margin-bottom:20px;
+}
+
+.social-icons a{
+  color:white;
+  font-size:22px;
+  margin:0 15px;
+  transition:0.3s;
+}
+
+.social-icons a:hover{
+  color:#000;
+}
+
+/* Copyright */
+.footer p{
+  font-size:16px;
+  opacity:0.9;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  .footer-links{
+    gap:30px;
+  }
+
+  .footer-links a{
+    font-size:16px;
+  }
+
+  .social-icons a{
+    font-size:20px;
+    margin:0 10px;
+  }
+}
+
+@media(max-width:480px){
+  .footer-links{
+    flex-direction:column;
+    gap:15px;
+  }
+}
+
+</style>
+<body>
+    <!-- NAVBAR -->
+<nav class="navbar">
+  <div class="logo">EduLink</div>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="studadmin.html">Dashboard</a></li>
+    <li><a href="studadteach.html">Teachers</a></li>
+    <li><a href="studadstu.html">Students</a></li>
+    <li><a href="studattend.html">Attendance</a></li>
+    <li><a href="studexres.html">Exams & Result</a></li>
+    <li><a href="studfees.html">Fees</a></li>
+    <li><a href="studset.html">Settings</a></li>
+  </ul>
+  
+    <button type='Login'class='login-btn' onclick="openPage('studlogin.html')">Login</button>
+</nav><br><br><br><br>
+
+<!--Exam & Results-->
+<div class="container">
+
+    <!-- Header -->
+    <div class="header">
+        <h1>Exams & Results</h1>
+        <button class="create-btn">Create Exam</button>
+    </div>
+
+    <div class="container">
+
+    <!-- Tabs -->
+    <div class="tabs">
+        <div class="tab active" onclick="showTab('upcoming')">Upcoming Exams</div>
+        <div class="tab" onclick="showTab('past')">Past Exams</div>
+        <div class="tab" onclick="showTab('results')">Results</div>
+    </div>
+
+    <!-- Content Box -->
+    <div class="content-box" id="contentBox">
+        <!-- Dynamic Content Will Load Here -->
+    </div>
+
+</div>
+
+    <!-- Results Section -->
+    <div id="resultsSection">
+        <div class="section-title">Results</div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Subject</th>
+                        <th>Marks Obtained</th>
+                        <th>Total Marks</th>
+                        <th>Grade</th>
+                    </tr>
+                </thead>
+                <tbody id="resultsTable">
+                    <tr>
+                        <td>Mathematics</td>
+                        <td>85</td>
+                        <td>100</td>
+                        <td>A</td>
+                    </tr>
+                    <tr>
+                        <td>Science</td>
+                        <td>78</td>
+                        <td>100</td>
+                        <td>B+</td>
+                    </tr>
+                    <tr>
+                        <td>English</td>
+                        <td>92</td>
+                        <td>100</td>
+                        <td>A+</td>
+                    </tr>
+                    <tr>
+                        <td>Social Studies</td>
+                        <td>88</td>
+                        <td>100</td>
+                        <td>A</td>
+                    </tr>
+                    <tr>
+                        <td>Computer Science</td>
+                        <td>95</td>
+                        <td>100</td>
+                        <td>A+</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="summary" id="summaryText">
+            Total Marks: 438 / 500 | Grade: A
+        </div>
+    </div>
+</div>
+ <!-- FOOTER -->
+<footer class="footer">
+  
+  <div class="footer-links">
+    <a href="#">About Us</a>
+    <a href="#">Contact</a>
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Service</a>
+  </div>
+
+  <div class="social-icons">
+    <a href="#"><i class="fab fa-twitter"></i></a>
+    <a href="#"><i class="fab fa-facebook"></i></a>
+    <a href="#"><i class="fab fa-instagram"></i></a>
+  </div>
+
+  <p>© 2024 EduLink. All rights reserved.</p>
+
+</footer>
+
+</body>
+<script>
+
+/* Tab switching UI */
+const tabs = document.querySelectorAll(".tab");
+
+tabs.forEach(tab=>{
+    tab.addEventListener("click", ()=>{
+        tabs.forEach(t=>t.classList.remove("active"));
+        tab.classList.add("active");
+    });
+});
+
+
+/* Optional: Auto calculate total marks dynamically */
+function calculateTotal(){
+    const rows = document.querySelectorAll("#resultsTable tr");
+    let obtained = 0;
+    let total = 0;
+
+    rows.forEach(row=>{
+        obtained += parseInt(row.cells[1].innerText);
+        total += parseInt(row.cells[2].innerText);
+    });
+
+    document.getElementById("summaryText").innerText =
+        `Total Marks: ${obtained} / ${total} | Grade: A`;
+}
+
+calculateTotal();
+
+</script>
+
+<script>
+
+const contentBox = document.getElementById("contentBox");
+const tabs1 = document.querySelectorAll(".tab");
+
+function setActiveTab(clickedTab){
+    tabs1.forEach(tab => tab.classList.remove("active"));
+    clickedTab.classList.add("active");
+}
+
+function showTab(type){
+
+    setActiveTab(event.target);
+
+    if(type === "upcoming"){
+        contentBox.innerHTML = `
+        <h3 style="margin-bottom:20px;">Upcoming Exams</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Exam Name</th>
+                    <th>Class</th>
+                    <th>Section</th>
+                    <th>Exam Date</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Midterm Exam</td>
+                    <td>Grade 10</td>
+                    <td>A</td>
+                    <td>2024-07-15</td>
+                    <td>09:00 AM</td>
+                    <td><span class="status">Upcoming</span></td>
+                    <td><span class="action">View details</span></td>
+                </tr>
+                <tr>
+                    <td>Final Exam</td>
+                    <td>Grade 11</td>
+                    <td>B</td>
+                    <td>2024-07-16</td>
+                    <td>10:00 AM</td>
+                    <td><span class="status">Tomorrow</span></td>
+                    <td><span class="action">View details</span></td>
+                </tr>
+                <tr>
+                    <td>Quarterly Exam</td>
+                    <td>Grade 9</td>
+                    <td>C</td>
+                    <td>2024-07-17</td>
+                    <td>11:00 AM</td>
+                    <td><span class="status">This Week</span></td>
+                    <td><span class="action">View details</span></td>
+                </tr>
+            </tbody>
+        </table>
+        `;
+    }
+
+    else if(type === "past"){
+        contentBox.innerHTML = `
+        <h3 style="margin-bottom:20px;">Past Exams</h3>
+        <p>Past exams list will appear here.</p>
+        `;
+    }
+
+    else if(type === "results"){
+        contentBox.innerHTML = `
+        <h3 style="margin-bottom:20px;">Results</h3>
+        <p>Results table will appear here.</p>
+        `;
+    }
+}
+
+/* Load Upcoming Exams by default */
+showTab("upcoming");
+
+</script>
+</html>

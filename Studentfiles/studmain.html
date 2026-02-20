@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Main Page</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<style>
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: #f4f6f9;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  display: flex;
+  position: sticky;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 60px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+  color: #1f2d3d;
+  cursor: pointer;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+}
+
+.nav-links li {
+  margin: 0 15px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: black;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #0d6efd;
+}
+
+.login-btn {
+  padding: 12px 35px;
+  font-size: 18px;
+  font-weight: 600;
+  color: white;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #2b6cb0, #0f2f57);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+/* ===== HERO SECTION ===== */
+.hero {
+  height: 100vh;
+  background: url('shimg.jpg') center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 20px;
+  margin-top: 70px;
+}
+
+.hero-content {
+  max-width: 700px;
+  color: white;
+}
+
+.hero h1 {
+  font-size: 48px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  font-size: 18px;
+  margin-bottom: 30px;
+}
+
+.btn-primary {
+  background: #0d3b66;
+  color: white;
+  padding: 12px 28px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.btn-primary:hover {
+  background: #092c4c;
+}
+
+/* ===== MOBILE MENU ===== */
+.menu-toggle {
+  display: none;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 992px) {
+  .hero h1 {
+    font-size: 36px;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 15px 20px;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 70px;
+    right: -100%;
+    flex-direction: column;
+    background: white;
+    width: 200px;
+    height: calc(100vh - 70px);
+    padding-top: 20px;
+    transition: 0.4s;
+  }
+
+  .nav-links.active {
+    right: 0;
+  }
+
+  .nav-links li {
+    margin: 15px 0;
+    text-align: center;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .hero h1 {
+    font-size: 28px;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+}
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .login-btn {
+    padding: 10px 28px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-btn {
+    width: 80%;
+    font-size: 15px;
+  }
+}
+/* Advantages Section*/
+
+/* ===== SECTION ===== */
+.advantages-section {
+  padding: 80px 60px;
+}
+
+.section-title {
+  font-size: 42px;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: #1a202c;
+}
+
+.section-subtitle {
+  font-size: 20px;
+  color: #4a5568;
+  margin-bottom: 50px;
+  max-width: 900px;
+}
+
+/* ===== CARDS GRID ===== */
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 25px;
+}
+
+/* ===== CARD ===== */
+.card {
+  background: #ffffff;
+  padding: 30px 25px;
+  border-radius: 12px;
+  border: 2px solid #2b6cb0;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+.card-icon {
+  font-size: 28px;
+  margin-bottom: 15px;
+}
+
+.card h3 {
+  font-size: 20px;
+  margin-bottom: 12px;
+  color: #1a202c;
+}
+
+.card p {
+  font-size: 16px;
+  color: #4a5568;
+  line-height: 1.6;
+}
+
+/* ===== RESPONSIVE BREAKPOINTS ===== */
+@media (max-width: 1200px) {
+  .cards-container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 992px) {
+  .advantages-section {
+    padding: 60px 30px;
+  }
+
+  .section-title {
+    font-size: 34px;
+  }
+
+  .cards-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .cards-container {
+    grid-template-columns: 1fr;
+  }
+
+  .section-title {
+    font-size: 28px;
+  }
+
+  .section-subtitle {
+    font-size: 16px;
+  }
+}
+/* Explore Modules */
+
+/* ===== SECTION ===== */
+.modules {
+  padding: 80px 60px;
+}
+
+.section-title1 {
+  font-size: 42px;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: #1a202c;
+}
+
+.section-subtitle1 {
+  font-size: 20px;
+  color: #4a5568;
+  margin-bottom: 50px;
+  max-width: 900px;
+}
+
+/* ===== CARDS GRID ===== */
+.cards-container1 {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 25px;
+}
+
+/* ===== CARD ===== */
+.card1 {
+  background: #ffffff;
+  padding: 30px 25px;
+  border-radius: 12px;
+  border: 2px solid #2b6cb0;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.card1:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+.card-icon1 {
+  font-size: 28px;
+  margin-bottom: 15px;
+}
+
+.card1 h3 {
+  font-size: 20px;
+  margin-bottom: 12px;
+  color: #1a202c;
+}
+
+.card1 p {
+  font-size: 16px;
+  color: #4a5568;
+  line-height: 1.6;
+}
+
+/* ===== RESPONSIVE BREAKPOINTS ===== */
+@media (max-width: 1200px) {
+  .cards-container1 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 992px) {
+  .modules {
+    padding: 60px 30px;
+  }
+
+  .section-title1 {
+    font-size: 34px;
+  }
+
+  .cards-container1 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .cards-container1 {
+    grid-template-columns: 1fr;
+  }
+
+  .section-title1 {
+    font-size: 28px;
+  }
+
+  .section-subtitle1 {
+    font-size: 16px;
+  }
+}
+
+/* ===== FOOTER ===== */
+.footer{
+  background:#557a9b;   /* Blue shade similar to image */
+  color:#ffffff;
+  padding:40px 20px;
+  text-align:center;
+  margin-top:auto;
+}
+
+/* Top Links */
+.footer-links{
+  display:flex;
+  justify-content:center;
+  gap:80px;
+  flex-wrap:wrap;
+  margin-bottom:25px;
+}
+
+.footer-links a{
+  text-decoration:none;
+  color:#ffffff;
+  font-size:18px;
+  transition:0.3s;
+}
+
+.footer-links a:hover{
+  opacity:0.7;
+}
+
+/* Social Icons */
+.social-icons{
+  margin-bottom:20px;
+}
+
+.social-icons a{
+  color:white;
+  font-size:22px;
+  margin:0 15px;
+  transition:0.3s;
+}
+
+.social-icons a:hover{
+  color:#000;
+}
+
+/* Copyright */
+.footer p{
+  font-size:16px;
+  opacity:0.9;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  .footer-links{
+    gap:30px;
+  }
+
+  .footer-links a{
+    font-size:16px;
+  }
+
+  .social-icons a{
+    font-size:20px;
+    margin:0 10px;
+  }
+}
+
+@media(max-width:480px){
+  .footer-links{
+    flex-direction:column;
+    gap:15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="logo" onclick="openPage('studmain.html')">EduLink</div>
+
+ <ul class="nav-links" id="navLinks">
+    <li><a href="studmain.html">Home</a></li>
+    <li><a href="studabout.html">About Us</a></li>
+    <li><a href="studfeature.html">Features</a></li>
+    <li><a href="studcontact.html">Contact</a></li>
+  </ul>
+
+    <button type='Login'class='login-btn' onclick="handleLogin()">Login</button>
+
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Smart Student Management Made Simple</h1>
+    <p>Manage students, attendance, exams, and fees easily with one powerful system.</p>
+    <a href="#" class="btn-primary" onclick="openPage('studlogin.html')">Get Started</a>
+  </div>
+</section>
+
+<!--Card Section1-->
+
+<section class="advantages-section">
+  <h2 class="section-title">Our System's Advantages</h2>
+  <p class="section-subtitle">
+    Discover the benefits of using our student management system to streamline 
+    your academic administration and improve communication.
+  </p>
+
+  <div class="cards-container">
+
+    <div class="card">
+      <div class="card-icon">👥</div>
+      <h3>Centralized Student Data</h3>
+      <p>Keep all student information in one place for easy access and management.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">📅</div>
+      <h3>Easy Attendance</h3>
+      <p>Streamline attendance tracking with digital tools and automated reports.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">📊</div>
+      <h3>Accurate Exam Management</h3>
+      <p>Manage exams, results, and grading efficiently with automated processes.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">💲</div>
+      <h3>Transparent Fee Monitoring</h3>
+      <p>Monitor fee payments, track outstanding balances, and generate reports.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">🛡️</div>
+      <h3>Role-Based Access</h3>
+      <p>Control access levels for different users, ensuring data security and privacy.</p>
+    </div>
+
+  </div>
+</section>
+
+<!---Card Section 2-->
+
+<section class="modules">
+  <h2 class="section-title1">Explore Our Modules</h2>
+  <p class="section-subtitle1">
+    Our System offer a range of modules to cover all aspects of student management, from admissions to reporting.
+  </p>
+
+  <div class="cards-container1">
+
+    <div class="card1">
+      <div class="card-icon1">👥</div>
+      <h3>Student Management</h3>
+      <p>Manage student records, admissions, and profiles efficiently.</p>
+    </div>
+
+    <div class="card1">
+      <div class="card-icon1">📅</div>
+      <h3>Attendance Management</h3>
+      <p>Track student attendance, generate reports, and monitor trends .</p>
+    </div>
+
+    <div class="card1">
+      <div class="card-icon1">📊</div>
+      <h3>Exam Results</h3>
+      <p>Create exams, publish results, and manage grading systems.</p>
+    </div>
+
+    <div class="card1">
+      <div class="card-icon1">💲</div>
+      <h3>Fees Management</h3>
+      <p>Manage fee structures, track payments, and generate financial reports.</p>
+    </div>
+
+    <div class="card1">
+      <div class="card-icon1">🛡️</div>
+      <h3>Teacher Management</h3>
+      <p>Manage teaches profiles, schedules, and assignments</p>
+    </div>
+  </div>
+</section>
+<!-- FOOTER -->
+<footer class="footer">
+  
+  <div class="footer-links">
+    <a href="#">About Us</a>
+    <a href="#">Contact</a>
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Service</a>
+  </div>
+
+  <div class="social-icons">
+    <a href="#"><i class="fab fa-twitter"></i></a>
+    <a href="#"><i class="fab fa-facebook"></i></a>
+    <a href="#"><i class="fab fa-instagram"></i></a>
+  </div>
+
+  <p>© 2024 EduLink. All rights reserved.</p>
+
+</footer>
+
+</body>
+<script>
+function toggleMenu() {
+  document.getElementById("navLinks").classList.toggle("active");
+}
+</script>
+
+<script>
+function handleLogin() {
+  alert("Redirecting to Login Page...");
+  // window.location.href = "login.html";
+}
+</script>
+
+<script>
+// Optional simple click animation
+const cards = document.querySelectorAll(".card");
+
+cards.forEach(card => {
+  card.addEventListener("click", () => {
+    card.style.transform = "scale(0.97)";
+    setTimeout(() => {
+      card.style.transform = "translateY(-8px)";
+    }, 150);
+  });
+});
+</script>
+
+<script>
+    function openPage(Page){
+        window.location.href=Page;
+    }
+</script>    
+
+<script>
+// Optional: Scroll to top when clicking copyright
+document.querySelector(".footer p").addEventListener("click", function(){
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+</script>
+
+<script>
+  function openPage(Page){
+    window.location.href=Page;
+  }
+</script>
+</html>

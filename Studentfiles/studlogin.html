@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduLink Login</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI', sans-serif;
+}
+
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#000; /* dark background */
+}
+
+/* ===== CONTAINER ===== */
+.login-container{
+  width:100%;
+  max-width:700px;
+  padding:40px;
+  text-align:center;
+}
+
+.logo{
+  color:#1f2d3d;
+  font-size:26px;
+  font-weight:700;
+  margin-bottom:15px;
+}
+
+h2{
+  color:#1f2d3d;
+  margin-bottom:40px;
+  font-size:28px;
+}
+
+/* ===== INPUT FIELDS ===== */
+.input-group{
+  margin-bottom:30px;
+}
+
+input, select{
+  width:100%;
+  padding:18px 20px;
+  border-radius:15px;
+  border:none;
+  outline:none;
+  background:#e5e7eb;
+  font-size:16px;
+  transition:0.3s;
+}
+
+input:focus, select:focus{
+  background:#dbeafe;
+  box-shadow:0 0 0 2px #3b82f6;
+}
+
+/* ===== LOGIN BUTTON ===== */
+.login-btn{
+  width:60%;
+  padding:18px;
+  border:none;
+  border-radius:15px;
+  font-size:18px;
+  font-weight:600;
+  color:white;
+  cursor:pointer;
+  background:linear-gradient(135deg, #2563eb, #000000);
+  box-shadow:0 8px 20px rgba(0,0,0,0.4);
+  transition:all 0.3s ease;
+}
+
+.login-btn:hover{
+  transform:translateY(-4px);
+  box-shadow:0 12px 25px rgba(37,99,235,0.5);
+}
+
+.login-btn:active{
+  transform:scale(0.98);
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  .login-container{
+    padding:25px;
+  }
+
+  input, select, .login-btn{
+    padding:15px;
+    font-size:15px;
+  }
+
+  h2{
+    font-size:22px;
+  }
+}
+
+@media(max-width:480px){
+  .login-container{
+    padding:20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-container">
+  <div class="logo">EduLink</div>
+  <h2>Welcome to EduLink</h2>
+
+  <form id="loginForm">
+    <div class="input-group">
+      <input type="email" placeholder="Email" required>
+    </div>
+
+    <div class="input-group">
+      <input type="password" placeholder="Password" required>
+    </div>
+
+    <div class="input-group">
+      <select id="roleSelect" required>
+      <option value="">Select Role</option>
+      <option value="admin">Admin</option>
+      <option value="teacher">Teacher</option>
+      <option value="student">Student</option>
+    </select>
+        
+    </div>
+
+    <button type="submit" class="login-btn">Login</button>
+  </form>
+</div>
+
+
+<script>
+  document.getElementById("loginForm").addEventListener("submit", function(e) {
+    e.preventDefault(); // Prevent form submission
+
+    let role = document.getElementById("roleSelect").value;
+
+    if (role === "admin") {
+      window.location.href = "studhome.html";
+    } 
+    else if (role === "teacher") {
+      window.location.href = "studteachdb.html";
+    } 
+    else if (role === "student") {
+      window.location.href = "studsdb.html";
+    } 
+    else {
+      alert("Please select a role");
+    }
+  });
+</script>
+
+</script>
+
+</body>
+</html>

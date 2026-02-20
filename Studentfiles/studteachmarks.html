@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Marks & Results</title>
+</head>
+<style>
+     /* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: #f4f6f9;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  display: flex;
+  position: sticky;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 60px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+  color: #1f2d3d;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+}
+
+.nav-links li {
+  margin: 0 15px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: black;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #0d6efd;
+}
+
+.login-btn {
+  padding: 12px 35px;
+  font-size: 18px;
+  font-weight: 600;
+  color: white;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #2b6cb0, #0f2f57);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .login-btn {
+    padding: 10px 28px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-btn {
+    width: 80%;
+    font-size: 15px;
+  }
+}
+/* Marks*/
+/* styles.css */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 20px;
+  background: #f4f6f9;
+}
+
+.marks-container {
+  max-width: 800px;
+  margin: auto;
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead {
+  background: #007bff;
+  color: white;
+}
+
+th, td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#saveBtn {
+  background: #28a745;
+  color: white;
+}
+
+#editBtn {
+  background: #ffc107;
+  color: black;
+}
+
+#submitBtn {
+  background: #007bff;
+  color: white;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  table, thead, tbody, th, td, tr {
+    display: block;
+  }
+
+  tr {
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 10px;
+  }
+
+  td {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px;
+  }
+
+  td::before {
+    content: attr(data-label);
+    font-weight: bold;
+    margin-right: 10px;
+  }
+
+  thead {
+    display: none;
+  }
+
+  .actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+/* ===== FOOTER ===== */
+.footer{
+  background:#557a9b;   /* Blue shade similar to image */
+  color:#ffffff;
+  padding:40px 20px;
+  text-align:center;
+  margin-top:auto;
+}
+
+/* Top Links */
+.footer-links{
+  display:flex;
+  justify-content:center;
+  gap:80px;
+  flex-wrap:wrap;
+  margin-bottom:25px;
+}
+
+.footer-links a{
+  text-decoration:none;
+  color:#ffffff;
+  font-size:18px;
+  transition:0.3s;
+}
+
+.footer-links a:hover{
+  opacity:0.7;
+}
+
+/* Social Icons */
+.social-icons{
+  margin-bottom:20px;
+}
+
+.social-icons a{
+  color:white;
+  font-size:22px;
+  margin:0 15px;
+  transition:0.3s;
+}
+
+.social-icons a:hover{
+  color:#000;
+}
+
+/* Copyright */
+.footer p{
+  font-size:16px;
+  opacity:0.9;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  .footer-links{
+    gap:30px;
+  }
+
+  .footer-links a{
+    font-size:16px;
+  }
+
+  .social-icons a{
+    font-size:20px;
+    margin:0 10px;
+  }
+}
+
+@media(max-width:480px){
+  .footer-links{
+    flex-direction:column;
+    gap:15px;
+  }
+}
+.dropdown-container {
+  max-width: 500px;
+  margin: auto;
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.dropdown {
+  margin-bottom: 15px;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .dropdown-container {
+    padding: 15px;
+  }
+
+  select, button {
+    font-size: 14px;
+    padding: 10px;
+  }
+}
+
+</style>
+<body>
+       
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="logo">EduLink</div>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="studteachdb.html">Dashboard</a></li>
+    <li><a href="studteachat.html">Attendance</a></li>
+    <li><a href="studteachmarks.html">Marks</a></li>
+    <li><a href="studteachclass.html">Classes</a></li>
+    <li><a href="studteachacad.html">Report</a></li>
+    <li><a href="studteachprof.html">Profile</a></li>
+  </ul>
+
+    <button type='Login'class='login-btn' onclick="handleLogin()">Login</button>
+</nav><br><br><br><br>
+<!--Marks-->
+<div class="marks-container">
+    <h1>Marks & Results</h1>
+      
+  <div class="dropdown-container">
+    
+
+    <div class="dropdown">
+      <label for="exam">Select Exam</label>
+      <select id="exam">
+        <option value="">-- Choose Exam --</option>
+        <option value="midterm">Midterm Exam</option>
+        <option value="final">Final Exam</option>
+        <option value="quiz">Quiz</option>
+      </select>
+    </div>
+
+    <div class="dropdown">
+      <label for="classSubject">Select Class & Subject</label>
+      <select id="classSubject">
+        <option value="">-- Choose Class & Subject --</option>
+        <option value="10A_math">10th A - Mathematics</option>
+        <option value="10A_science">10th A - Science</option>
+        <option value="10B_english">10th B - English</option>
+        <option value="10B_history">10th B - History</option>
+      </select>
+    </div>
+
+  </div><br>
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Student Name</th>
+            <th>Roll No.</th>
+            <th>Marks</th>
+            <th>Grade</th>
+          </tr>
+        </thead>
+        <tbody>
+            <tr>
+            <td>Liam Harper</td>
+            <td>101</td>
+            <td>85</td>
+            <td>A</td>
+          </tr>
+          <tr>
+            <td>Olivia Bennett</td>
+            <td>102</td>
+            <td>92</td>
+            <td>A+</td>
+          </tr>
+          <tr>
+            <td>Noah Carter</td>
+            <td>103</td>
+            <td>78</td>
+            <td>B</td>
+          </tr>
+          <tr>
+            <td>Emma Hayes</td>
+            <td>104</td>
+            <td>88</td>
+            <td>A</td>
+          </tr>
+          <tr>
+            <td>Jackson Reed</td>
+            <td>105</td>
+            <td>95</td>
+            <td>A+</td>
+          </tr>
+          <tr>
+            <td>Ava Morgan</td>
+            <td>106</td>
+            <td>72</td>
+            <td>C</td>
+          </tr>
+          <tr>
+            <td>Aiden Foster</td>
+            <td>107</td>
+            <td>80</td>
+            <td>B</td>
+          </tr>
+          <tr>
+            <td>Chloe Evans</td>
+            <td>108</td>
+            <td>90</td>
+            <td>A</td>
+          </tr>
+          <tr>
+            <td>Lucas Parker</td>
+            <td>109</td>
+            <td>65</td>
+            <td>D</td>
+          </tr>
+          <tr>
+            <td>Sophia Hughes</td>
+            <td>110</td>
+            <td>82</td>
+            <td>B</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+     <div class="actions">
+      <button id="saveBtn">Save Marks</button>
+      <button id="editBtn">Edit Marks</button>
+      <button id="submitBtn">Submit for Approval</button>
+    </div>
+  </div><br><br>
+
+  <!-- FOOTER -->
+<footer class="footer">
+  
+  <div class="footer-links">
+    <a href="#">About Us</a>
+    <a href="#">Contact</a>
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Service</a>
+  </div>
+
+  <div class="social-icons">
+    <a href="#"><i class="fab fa-twitter"></i></a>
+    <a href="#"><i class="fab fa-facebook"></i></a>
+    <a href="#"><i class="fab fa-instagram"></i></a>
+  </div>
+
+  <p>© 2024 EduLink. All rights reserved.</p>
+
+</footer>
+</body>
+
+<script>
+    // script.js
+document.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("saveBtn").addEventListener("click", () => {
+    alert("Marks have been saved successfully!");
+  });
+
+  document.getElementById("editBtn").addEventListener("click", () => {
+    alert("You can now edit the marks.");
+  });
+
+  document.getElementById("submitBtn").addEventListener("click", () => {
+    if (confirm("Submit marks for approval?")) {
+      alert("Marks submitted for approval.");
+    }
+  });
+});
+
+  </script>
+
+  <script>
+    // script.js
+document.addEventListener("DOMContentLoaded", () => {
+  const examSelect = document.getElementById("exam");
+  const classSubjectSelect = document.getElementById("classSubject");
+  const submitBtn = document.getElementById("submitBtn");
+
+  submitBtn.addEventListener("click", () => {
+    const exam = examSelect.value;
+    const classSubject = classSubjectSelect.value;
+
+    if (!exam || !classSubject) {
+      alert("Please select both Exam and Class & Subject.");
+    } else {
+      alert(`Showing results for ${exam} - ${classSubject}`);
+    }
+  });
+});
+</script>
+</html>

@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+</head>
+<style>
+    /* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: #f4f6f9;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  display: flex;
+  position: sticky;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 60px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+  color: #1f2d3d;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+}
+
+.nav-links li {
+  margin: 0 15px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: black;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #0d6efd;
+}
+
+.login-btn {
+  padding: 12px 35px;
+  font-size: 18px;
+  font-weight: 600;
+  color: white;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #2b6cb0, #0f2f57);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .login-btn {
+    padding: 10px 28px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-btn {
+    width: 80%;
+    font-size: 15px;
+  }
+}
+/*Dashboard*/
+.title {
+    font-size: 28px;
+    color: black;
+}
+.content p{
+    font-size: 16px;
+    color: lightblue;
+}
+.sub-title h3{
+    font-size:22px; 
+    color:black;
+}
+.btn-primary{
+    background: #0d3b66;
+  color: white;
+  padding: 12px 28px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 16px;
+  transition: 0.3s;
+}
+.marks{
+    background: lightgray;
+    color: black;
+    padding: 12px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 16px;
+}
+.my-class h4{
+    display: flex;
+    width: 100%;
+    height: 100%;
+    background: lightblue;
+    color: black;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+    margin: 40px 20px;
+    border-radius: 8px;
+}
+/* My Classes */
+
+/* ===== GRID CONTAINER ===== */
+.cards-container{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:60px;
+}
+
+/* ===== CARD ===== */
+.card{
+  background:#fff;
+  border-radius:12px;
+  border:2px solid #3b82f6;
+  overflow:hidden;
+  box-shadow:0 8px 20px rgba(0,0,0,0.08);
+  transition:all 0.3s ease;
+  cursor:pointer;
+}
+
+.card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 15px 30px rgba(0,0,0,0.15);
+}
+
+/* IMAGE */
+.card img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+}
+
+/* CONTENT */
+.card-content{
+  padding:25px;
+}
+
+.class-name{
+  color:#3b82f6;
+  font-size:18px;
+  margin-bottom:10px;
+}
+
+.subject{
+  font-size:26px;
+  font-weight:700;
+  margin-bottom:10px;
+  color:#111827;
+}
+
+.teacher{
+  font-size:20px;
+  color:#6b7280;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1024px){
+  .cards-container{
+    grid-template-columns: repeat(2, 1fr);
+    gap:40px;
+  }
+}
+
+@media(max-width:768px){
+  body{
+    padding:40px 20px;
+  }
+
+  .cards-container{
+    grid-template-columns: 1fr;
+    gap:30px;
+  }
+
+  .card img{
+    height:200px;
+  }
+}
+/* student performance */
+
+/* ===== SECTION HEADER BAR ===== */
+.section-bar{
+  background:#a9b7c6;
+  padding:25px;
+  text-align:center;
+  font-size:28px;
+  font-weight:700;
+  border-radius:10px;
+  margin:40px 20px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* ===== CONTENT SECTION ===== */
+.content{
+  display:flex;
+  align-items:center;
+  gap:40px;
+  padding:40px 60px;
+}
+
+/* IMAGE */
+.content img{
+  width:350px;
+  border-radius:10px;
+}
+
+/* TEXT */
+.text h3{
+  font-size:22px;
+  margin-bottom:10px;
+}
+
+.text p{
+  font-size:18px;
+  color:#4b6b8a;
+  max-width:600px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:992px){
+  .content{
+    flex-direction:column;
+    text-align:center;
+    padding:30px 20px;
+  }
+
+  .content img{
+    width:280px;
+  }
+
+  .text p{
+    font-size:16px;
+  }
+}
+
+@media(max-width:480px){
+  .section-bar{
+    font-size:20px;
+    padding:18px;
+  }
+
+  .content img{
+    width:100%;
+  }
+}
+
+/* ===== FOOTER ===== */
+.footer{
+  background:#557a9b;   /* Blue shade similar to image */
+  color:#ffffff;
+  padding:40px 20px;
+  text-align:center;
+  margin-top:auto;
+}
+
+/* Top Links */
+.footer-links{
+  display:flex;
+  justify-content:center;
+  gap:80px;
+  flex-wrap:wrap;
+  margin-bottom:25px;
+}
+
+.footer-links a{
+  text-decoration:none;
+  color:#ffffff;
+  font-size:18px;
+  transition:0.3s;
+}
+
+.footer-links a:hover{
+  opacity:0.7;
+}
+
+/* Social Icons */
+.social-icons{
+  margin-bottom:20px;
+}
+
+.social-icons a{
+  color:white;
+  font-size:22px;
+  margin:0 15px;
+  transition:0.3s;
+}
+
+.social-icons a:hover{
+  color:#000;
+}
+
+/* Copyright */
+.footer p{
+  font-size:16px;
+  opacity:0.9;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  .footer-links{
+    gap:30px;
+  }
+
+  .footer-links a{
+    font-size:16px;
+  }
+
+  .social-icons a{
+    font-size:20px;
+    margin:0 10px;
+  }
+}
+
+@media(max-width:480px){
+  .footer-links{
+    flex-direction:column;
+    gap:15px;
+  }
+}
+</style>
+<body>
+    
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="logo">EduLink</div>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="studteachdb.html">Dashboard</a></li>
+    <li><a href="studteachat.html">Attendance</a></li>
+    <li><a href="studteachmarks.html">Marks</a></li>
+    <li><a href="studteachclass.html">Classes</a></li>
+    <li><a href="studteachacad.html">Report</a></li>
+    <li><a href="studteachprof.html">Profile</a></li>
+  </ul>
+
+    <button type='Login'class='login-btn' onclick="handleLogin()">Login</button>
+</nav><br><br><br><br>
+<!---Teacher Dashboard-->
+<section class="dashboard">
+    <h1 class="title">Teacher Dashboard</h1><br>
+    <p class="content">Manage your classes, attendance, and student marks efficiently.</p><br><br>
+        <h3 class="sub-title">Quick Actions</h3><br><br>
+        <button type="Mark Attendance"class="btn-primary">Mark Attendance</button>
+        <button type="Enter Marks"class="marks">Enter Marks</button>
+</section><br><br><br>
+<!--My Classes-->
+<div class="my-class"><h4>My Classes</h4></div><br><br>
+
+
+<div class="cards-container">
+
+  <div class="card">
+    <img src="Maths.jpg" alt="Math Book">
+    <div class="card-content">
+      <div class="class-name">Class 10A</div>
+      <div class="subject">Mathematics</div>
+      <div class="teacher">Mrs. Emily Carter</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="Physics.jpg" alt="Physics Book">
+    <div class="card-content">
+      <div class="class-name">Class 11B</div>
+      <div class="subject">Physics</div>
+      <div class="teacher">Mr. David Lee</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="Chemistry.jpg" alt="Chemistry Book">
+    <div class="card-content">
+      <div class="class-name">Class 12C</div>
+      <div class="subject">Chemistry</div>
+      <div class="teacher">Mr. Sarah Jones</div>
+    </div>
+  </div>
+</div>
+<!-- STUDENT PERFORMANCE -->
+<div class="section-bar">Student performance</div>
+
+<div class="content">
+  <img src="myclass.jpg" alt="Student Performance">
+  <div class="text">
+    <h3>View Student Performance</h3>
+    <p>Analyze individual student progress and identify areas for improvement.</p>
+  </div>
+</div>
+
+<!-- REPORTS -->
+<div class="section-bar">Reports</div>
+
+<div class="content">
+  <img src="reports.jpg" alt="Reports">
+  <div class="text">
+    <h3>Download Class Reports</h3>
+    <p>Generate and download detailed reports for each class, including attendance and marks.</p>
+  </div>
+</div>
+<!-- FOOTER -->
+<footer class="footer">
+  
+  <div class="footer-links">
+    <a href="#">About Us</a>
+    <a href="#">Contact</a>
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Service</a>
+  </div>
+
+  <div class="social-icons">
+    <a href="#"><i class="fab fa-twitter"></i></a>
+    <a href="#"><i class="fab fa-facebook"></i></a>
+    <a href="#"><i class="fab fa-instagram"></i></a>
+  </div>
+
+  <p>© 2024 EduLink. All rights reserved.</p>
+
+</footer>
+
+</body>
+
+<script>
+// Optional click animation
+const cards = document.querySelectorAll(".card");
+
+cards.forEach(card => {
+  card.addEventListener("click", () => {
+    card.style.transform = "scale(0.96)";
+    setTimeout(() => {
+      card.style.transform = "translateY(-8px)";
+    }, 150);
+  });
+});
+</script>
+
+<script>
+// Smooth scroll effect when clicking section bars
+document.querySelectorAll(".section-bar").forEach(bar=>{
+  bar.addEventListener("click", ()=>{
+    bar.scrollIntoView({behavior:"smooth"});
+  });
+});
+</script>
+
+</html>

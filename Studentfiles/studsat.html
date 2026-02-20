@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Attendance</title>
+</head>
+<style>
+    /* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: #f4f6f9;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  display: flex;
+  position: sticky;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 60px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+  color: #1f2d3d;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+}
+
+.nav-links li {
+  margin: 0 15px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: black;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #0d6efd;
+}
+
+.login-btn {
+  padding: 12px 35px;
+  font-size: 18px;
+  font-weight: 600;
+  color: white;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #2b6cb0, #0f2f57);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .login-btn {
+    padding: 10px 28px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-btn {
+    width: 80%;
+    font-size: 15px;
+  }
+}
+/* Attendance Details*/
+.container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+h1 {
+    font-size: 40px;
+    margin-bottom: 30px;
+}
+
+/* Form Section */
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+select, input[type="date"] {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid #2b6cb0;
+    outline: none;
+    font-size: 16px;
+    background: #fff;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+}
+
+select:focus, input:focus {
+    border-color: #1e40af;
+}
+
+/* Table */
+
+.table-container {
+    margin-top: 30px;
+    background: #fff;
+    border-radius: 12px;
+    overflow-x: auto;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    border: 1px solid #2b6cb0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+thead {
+    background: #f1f5f9;
+}
+
+th, td {
+    padding: 18px;
+    text-align: left;
+}
+
+th {
+    font-weight: 600;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+td {
+    border-bottom: 1px solid #e5e7eb;
+}
+
+td:nth-child(2) {
+    color: #2b6cb0;
+    font-weight: 500;
+}
+
+input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+/* Button */
+
+.btn-container {
+    text-align: right;
+    margin-top: 25px;
+}
+
+button {
+    padding: 12px 28px;
+    background: linear-gradient(to right, #2b6cb0, #1e3a8a);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    h1 {
+        font-size: 28px;
+    }
+
+    table {
+        min-width: 100%;
+    }
+
+    th, td {
+        padding: 14px;
+        font-size: 14px;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    .btn-container {
+        text-align: center;
+    }
+}
+/* ===== FOOTER ===== */
+.footer{
+  background:#557a9b;   /* Blue shade similar to image */
+  color:#ffffff;
+  padding:40px 20px;
+  text-align:center;
+  margin-top:auto;
+}
+
+/* Top Links */
+.footer-links{
+  display:flex;
+  justify-content:center;
+  gap:80px;
+  flex-wrap:wrap;
+  margin-bottom:25px;
+}
+
+.footer-links a{
+  text-decoration:none;
+  color:#ffffff;
+  font-size:18px;
+  transition:0.3s;
+}
+
+.footer-links a:hover{
+  opacity:0.7;
+}
+
+/* Social Icons */
+.social-icons{
+  margin-bottom:20px;
+}
+
+.social-icons a{
+  color:white;
+  font-size:22px;
+  margin:0 15px;
+  transition:0.3s;
+}
+
+.social-icons a:hover{
+  color:#000;
+}
+
+/* Copyright */
+.footer p{
+  font-size:16px;
+  opacity:0.9;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  .footer-links{
+    gap:30px;
+  }
+
+  .footer-links a{
+    font-size:16px;
+  }
+
+  .social-icons a{
+    font-size:20px;
+    margin:0 10px;
+  }
+}
+
+@media(max-width:480px){
+  .footer-links{
+    flex-direction:column;
+    gap:15px;
+  }
+}
+</style>
+<body>
+                  
+    
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="logo" onclick="openPage('studadmin.html')">EduLink</div>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="studsdb.html">Dashboard</a></li>
+    <li><a href="studsat.html">Attendance</a></li>
+    <li><a href="studsres.html">Result</a></li>
+    <li><a href="studsfees.html">Fees</a></li>
+    <li><a href="studsprof.html">Profile</a></li>
+  </ul>
+  
+
+    <button type='Login'class='login-btn' onclick="handleLogin()">Login</button>
+</nav><br><br><br><br>
+<!-- Attendance Management-->
+ <div class="container">
+    <h1>Attendance Management</h1>
+
+    <!-- Class -->
+    <div class="form-group">
+        <label>Select Class</label>
+        <select id="classSelect">
+            <option value="">Select Class</option>
+            <option value="10A">Class 10A</option>
+            <option value="10B">Class 10B</option>
+            <option value="11A">Class 11A</option>
+        </select>
+    </div>
+
+    <!-- Date -->
+    <div class="form-group">
+        <label>Select Date</label>
+        <input type="date" id="attendanceDate"/>
+    </div>
+
+    <!-- Table -->
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Student Name</th>
+                    <th>Roll Number</th>
+                    <th>Attendance</th>
+                </tr>
+            </thead>
+            <tbody id="studentTable">
+                <tr>
+                    <td>Liam Harper</td>
+                    <td>101</td>
+                    <td><input type="checkbox"/></td>
+                </tr>
+                <tr>
+                    <td>Olivia Bennett</td>
+                    <td>102</td>
+                    <td><input type="checkbox"/></td>
+                </tr>
+                <tr>
+                    <td>Noah Carter</td>
+                    <td>103</td>
+                    <td><input type="checkbox"/></td>
+                </tr>
+                <tr>
+                    <td>Emma Hayes</td>
+                    <td>104</td>
+                    <td><input type="checkbox"/></td>
+                </tr>
+                <tr>
+                    <td>Jackson Reed</td>
+                    <td>105</td>
+                    <td><input type="checkbox"/></td>
+                </tr>
+                <tr>
+                    <td>Ava Morgan</td>
+                    <td>106</td>
+                    <td><input type="checkbox"/></td>
+                </tr>
+                <tr>
+                    <td>Aiden Foster</td>
+                    <td>107</td>
+                    <td><input type="checkbox"/></td>
+                </tr>
+                <tr>
+                    <td>Chloe Parker</td>
+                    <td>108</td>
+                    <td><input type="checkbox"/></td>
+                </tr>
+                <tr>
+                    <td>Lucas Wright</td>
+                    <td>109</td>
+                    <td><input type="checkbox"/></td>
+                </tr>
+                <tr>
+                    <td>Sophia Evans</td>
+                    <td>110</td>
+                    <td><input type="checkbox"/></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Button -->
+    <div class="btn-container">
+        <button onclick="saveAttendance()">Save Attendance</button>
+    </div>
+</div>
+  <!-- FOOTER -->
+<footer class="footer">
+  
+  <div class="footer-links">
+    <a href="#">About Us</a>
+    <a href="#">Contact</a>
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Service</a>
+  </div>
+
+  <div class="social-icons">
+    <a href="#"><i class="fab fa-twitter"></i></a>
+    <a href="#"><i class="fab fa-facebook"></i></a>
+    <a href="#"><i class="fab fa-instagram"></i></a>
+  </div>
+
+  <p>© 2024 EduLink. All rights reserved.</p>
+
+</footer>
+
+</body>
+
+<script>
+function saveAttendance() {
+
+    const selectedClass = document.getElementById("classSelect").value;
+    const selectedDate = document.getElementById("attendanceDate").value;
+    const rows = document.querySelectorAll("#studentTable tr");
+
+    if (!selectedClass || !selectedDate) {
+        alert("Please select class and date.");
+        return;
+    }
+
+    let attendanceData = [];
+
+    rows.forEach(row => {
+        const name = row.cells[0].innerText;
+        const roll = row.cells[1].innerText;
+        const present = row.cells[2].querySelector("input").checked;
+
+        attendanceData.push({
+            name,
+            roll,
+            status: present ? "Present" : "Absent"
+        });
+    });
+
+    console.log("Class:", selectedClass);
+    console.log("Date:", selectedDate);
+    console.log(attendanceData);
+
+    alert("Attendance Saved Successfully!");
+}
+</script>
+</html>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Fees</title>
+</head>
+<style>
+    /* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: #f4f6f9;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  display: flex;
+  position: sticky;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 60px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+  color: #1f2d3d;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+}
+
+.nav-links li {
+  margin: 0 15px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: black;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #0d6efd;
+}
+
+.login-btn {
+  padding: 12px 35px;
+  font-size: 18px;
+  font-weight: 600;
+  color: white;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #2b6cb0, #0f2f57);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .login-btn {
+    padding: 10px 28px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-btn {
+    width: 80%;
+    font-size: 15px;
+  }
+}
+/* Fees Management */
+/* Heading */
+.page-title{
+    font-size:36px;
+    font-weight:700;
+    margin-bottom:30px;
+}
+
+.section-title{
+    font-size:22px;
+    font-weight:600;
+    margin-bottom:20px;
+}
+
+/* Card */
+.card{
+    background:#fff;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.08);
+    overflow:hidden;
+    border:1px solid #d0d7e2;
+}
+
+/* Table */
+.table-wrapper{
+    width:100%;
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:600px;
+}
+
+thead{
+    background:#eef2f7;
+}
+
+th, td{
+    padding:20px;
+    text-align:left;
+}
+
+th{
+    font-weight:600;
+    border-bottom:2px solid #d0d7e2;
+}
+
+tbody tr{
+    border-bottom:1px solid #e6e9ef;
+}
+
+tbody tr:last-child{
+    border-bottom:none;
+}
+
+.amount{
+    color:#2f5c8f;
+    font-weight:500;
+}
+
+/* Responsive */
+@media(max-width:768px){
+    .page-title{
+        font-size:28px;
+    }
+
+    th, td{
+        padding:14px;
+    }
+}
+
+@media(max-width:500px){
+    table{
+        min-width:100%;
+    }
+}
+/* ===== FOOTER ===== */
+.footer{
+  background:#557a9b;   /* Blue shade similar to image */
+  color:#ffffff;
+  padding:40px 20px;
+  text-align:center;
+  margin-top:auto;
+}
+
+/* Top Links */
+.footer-links{
+  display:flex;
+  justify-content:center;
+  gap:80px;
+  flex-wrap:wrap;
+  margin-bottom:25px;
+}
+
+.footer-links a{
+  text-decoration:none;
+  color:#ffffff;
+  font-size:18px;
+  transition:0.3s;
+}
+
+.footer-links a:hover{
+  opacity:0.7;
+}
+
+/* Social Icons */
+.social-icons{
+  margin-bottom:20px;
+}
+
+.social-icons a{
+  color:white;
+  font-size:22px;
+  margin:0 15px;
+  transition:0.3s;
+}
+
+.social-icons a:hover{
+  color:#000;
+}
+
+/* Copyright */
+.footer p{
+  font-size:16px;
+  opacity:0.9;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  .footer-links{
+    gap:30px;
+  }
+
+  .footer-links a{
+    font-size:16px;
+  }
+
+  .social-icons a{
+    font-size:20px;
+    margin:0 10px;
+  }
+}
+
+@media(max-width:480px){
+  .footer-links{
+    flex-direction:column;
+    gap:15px;
+  }
+}
+</style>
+<body>
+    <!-- NAVBAR -->
+<nav class="navbar">
+  <div class="logo">EduLink</div>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="studadmin.html">Dashboard</a></li>
+    <li><a href="studadteach.html">Teachers</a></li>
+    <li><a href="studadstu.html">Students</a></li>
+    <li><a href="studattend.html">Attendance</a></li>
+    <li><a href="studexres.html">Exams & Result</a></li>
+    <li><a href="#">Fees</a></li>
+    <li><a href="#">Settings</a></li>
+  </ul>
+  
+    <button type='Login'class='login-btn' onclick="openPage('studlogin.html')">Login</button>
+</nav><br><br><br><br>
+<!--Fees Management-->
+<h1 class="page-title">Fees Management</h1>
+
+<h2 class="section-title">Fee Structure</h2>
+
+<div class="card">
+    <div class="table-wrapper">
+        <table id="feeTable">
+            <thead>
+                <tr>
+                    <th>Class</th>
+                    <th>Total Fees</th>
+                    <th>Paid</th>
+                    <th>Pending</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Class 10</td>
+                    <td class="amount" data-total="5000">$5000</td>
+                    <td class="amount" data-paid="4500">$4500</td>
+                    <td class="amount pending">$500</td>
+                </tr>
+                <tr>
+                    <td>Class 11</td>
+                    <td class="amount" data-total="6000">$6000</td>
+                    <td class="amount" data-paid="5500">$5500</td>
+                    <td class="amount pending">$500</td>
+                </tr>
+                <tr>
+                    <td>Class 12</td>
+                    <td class="amount" data-total="7000">$7000</td>
+                    <td class="amount" data-paid="6500">$6500</td>
+                    <td class="amount pending">$500</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div><br><br>
+<!-- FOOTER -->
+<footer class="footer">
+  
+  <div class="footer-links">
+    <a href="#">About Us</a>
+    <a href="#">Contact</a>
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Service</a>
+  </div>
+
+  <div class="social-icons">
+    <a href="#"><i class="fab fa-twitter"></i></a>
+    <a href="#"><i class="fab fa-facebook"></i></a>
+    <a href="#"><i class="fab fa-instagram"></i></a>
+  </div>
+
+  <p>© 2024 EduLink. All rights reserved.</p>
+
+</footer>
+
+</body>
+</html>
